@@ -13,7 +13,7 @@ A complete pipeline for creating high-quality Japanese voice clones from YouTube
 
 ## Requirements
 
-- **GPU**: NVIDIA RTX 4080 or equivalent (16GB+ VRAM recommended)
+- **GPU**: NVIDIA RTX 3070 or equivalent (12GB+ VRAM recommended)
 - **Python**: 3.10+
 - **CUDA**: 11.8+
 - **FFmpeg**: For audio processing
