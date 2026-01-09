@@ -1,0 +1,101 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Project specific
+data/raw/
+data/processed/
+data/wavs/
+data/transcripts/
+data/kanitts_dataset/
+checkpoints/
+logs/
+cache/
+temp_audio/
+outputs/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Keep directory structure
+!data/.gitkeep
+!checkpoints/.gitkeep
+!logs/.gitkeep
+!cache/.gitkeep
+
+# Large files
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db

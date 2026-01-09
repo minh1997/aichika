@@ -1,0 +1,59 @@
+# ============================================================
+# PyTorch with CUDA (install first, separately)
+# ============================================================
+# Run this command BEFORE installing other requirements:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+# For other CUDA versions:
+#   CUDA 11.8: https://download.pytorch.org/whl/cu118
+#   CUDA 12.4: https://download.pytorch.org/whl/cu124
+#   CPU only:  https://download.pytorch.org/whl/cpu
+# ============================================================
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# Audio Processing
+yt-dlp>=2024.1.0
+pydub>=0.25.1
+librosa>=0.10.1
+soundfile>=0.12.1
+scipy>=1.11.0
+noisereduce>=3.0.0
+
+# Transcription
+openai-whisper>=20231117
+faster-whisper>=1.0.0
+
+# Machine Learning
+transformers>=4.36.0
+accelerate>=0.25.0
+datasets>=2.16.0
+einops>=0.7.0
+safetensors>=0.4.0
+
+# KaniTTS dependencies
+encodec>=0.1.1
+vocos>=0.1.0
+phonemizer>=3.2.1
+
+# API Server
+fastapi>=0.109.0
+uvicorn>=0.25.0
+websockets>=12.0
+python-multipart>=0.0.6
+
+# Utilities
+numpy>=1.24.0
+pandas>=2.1.0
+tqdm>=4.66.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+loguru>=0.7.2
+typer>=0.9.0
+rich>=13.7.0
+
+# Audio streaming
+pyaudio>=0.2.14
+simpleaudio>=1.0.4

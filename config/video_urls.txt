@@ -1,0 +1,20 @@
+# YouTube Video URLs for Voice Cloning
+# Add one URL per line
+# Lines starting with # are comments
+
+# Example format:
+# https://www.youtube.com/watch?v=VIDEO_ID
+
+# ============================================
+# Target Speaker Videos
+# Add your YouTube video URLs below:
+# ============================================
+
+# Video 1
+# https://www.youtube.com/watch?v=XXXXX
+
+# Video 2
+# https://www.youtube.com/watch?v=YYYYY
+
+# Video 3
+# https://www.youtube.com/watch?v=ZZZZZ

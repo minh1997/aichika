@@ -1,0 +1,223 @@
+# =============================================================================
+# Aichika-chan Voice Clone Configuration
+# Japanese TTS Voice Cloning with KaniTTS
+# =============================================================================
+
+project:
+  name: "aichika-chan"
+  version: "1.0.0"
+  description: "Japanese voice cloning using KaniTTS"
+
+# -----------------------------------------------------------------------------
+# Paths Configuration
+# -----------------------------------------------------------------------------
+paths:
+  raw_audio: "./data/raw"
+  processed_audio: "./data/processed"
+  wavs: "./data/wavs"
+  transcripts: "./data/transcripts"
+  metadata: "./data/metadata.csv"
+  checkpoints: "./checkpoints"
+  logs: "./logs"
+  cache: "./cache"
+
+# -----------------------------------------------------------------------------
+# Audio Processing Settings
+# -----------------------------------------------------------------------------
+audio:
+  sample_rate: 22050
+  channels: 1  # mono
+  format: "wav"
+  bit_depth: 16
+  
+  # Segment settings
+  min_segment_duration: 3.0  # seconds
+  max_segment_duration: 10.0  # seconds
+  target_segment_duration: 5.0  # seconds
+  
+  # Silence detection
+  silence_threshold_db: -40
+  min_silence_duration: 0.5  # seconds
+  
+  # Noise reduction
+  noise_reduction:
+    enabled: true
+    stationary: true
+    prop_decrease: 0.75
+
+# -----------------------------------------------------------------------------
+# YouTube Download Settings
+# -----------------------------------------------------------------------------
+youtube:
+  output_template: "%(id)s.%(ext)s"
+  audio_format: "wav"
+  audio_quality: "0"  # best
+  extract_audio: true
+  
+  # Rate limiting
+  rate_limit: "5M"  # 5MB/s
+  sleep_interval: 2  # seconds between downloads
+
+# -----------------------------------------------------------------------------
+# Whisper Transcription Settings
+# -----------------------------------------------------------------------------
+whisper:
+  model_size: "large-v3"  # tiny, base, small, medium, large, large-v2, large-v3
+  language: "ja"
+  task: "transcribe"
+  
+  # Use faster-whisper for speed
+  use_faster_whisper: true
+  compute_type: "float16"  # int8, float16, float32
+  device: "cuda"
+  
+  # VAD filtering
+  vad_filter: true
+  vad_parameters:
+    min_silence_duration_ms: 500
+    speech_pad_ms: 400
+  
+  # Word timestamps for precise segmentation
+  word_timestamps: true
+
+# -----------------------------------------------------------------------------
+# Data Cleaning Settings
+# -----------------------------------------------------------------------------
+cleaning:
+  # Audio quality filters
+  min_snr_db: 10  # minimum signal-to-noise ratio
+  max_clipping_ratio: 0.01  # maximum percentage of clipped samples
+  
+  # Speaker diarization (optional)
+  enable_diarization: false
+  target_speaker_id: null
+  
+  # Content filters
+  remove_music: true
+  remove_sound_effects: true
+  
+  # Text filters
+  min_text_length: 5  # minimum characters
+  max_text_length: 200  # maximum characters
+  remove_english: false  # keep Japanese only
+  normalize_text: true
+
+# -----------------------------------------------------------------------------
+# KaniTTS Model Configuration
+# -----------------------------------------------------------------------------
+model:
+  base_model: "nineninesix/kani-tts-450m-0.1-pt"
+  model_type: "kani-tts"
+  
+  # Tokenizer settings
+  tokenizer:
+    type: "japanese"
+    vocab_size: 32000
+    max_length: 512
+  
+  # Audio encoder
+  audio_encoder:
+    type: "encodec"
+    sample_rate: 24000
+    channels: 1
+
+# -----------------------------------------------------------------------------
+# Training Configuration
+# -----------------------------------------------------------------------------
+training:
+  # Basic settings
+  output_dir: "./checkpoints"
+  num_epochs: 100
+  batch_size: 4  # Adjust based on VRAM
+  gradient_accumulation_steps: 4
+  
+  # Learning rate
+  learning_rate: 1.0e-5
+  lr_scheduler: "cosine"
+  warmup_steps: 500
+  
+  # Optimization
+  mixed_precision: "fp16"  # fp16, bf16, or null
+  gradient_checkpointing: true
+  max_grad_norm: 1.0
+  
+  # Regularization
+  weight_decay: 0.01
+  dropout: 0.1
+  
+  # Logging and saving
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 100
+  save_total_limit: 3
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 10
+    min_delta: 0.001
+  
+  # Data augmentation
+  augmentation:
+    enabled: true
+    speed_perturb: [0.9, 1.0, 1.1]
+    volume_perturb: [-3, 0, 3]  # dB
+    add_noise: false
+
+# -----------------------------------------------------------------------------
+# Inference Configuration
+# -----------------------------------------------------------------------------
+inference:
+  device: "cuda"
+  precision: "float16"
+  
+  # Generation parameters
+  temperature: 0.7
+  top_k: 50
+  top_p: 0.95
+  repetition_penalty: 1.1
+  
+  # Speed control
+  speed: 1.0
+  
+  # Output settings
+  output_sample_rate: 22050
+  normalize_audio: true
+
+# -----------------------------------------------------------------------------
+# API Server Configuration
+# -----------------------------------------------------------------------------
+api:
+  host: "0.0.0.0"
+  port: 8000
+  
+  # WebSocket settings
+  websocket:
+    enabled: true
+    ping_interval: 30
+    max_message_size: 65536
+  
+  # Streaming
+  streaming:
+    enabled: true
+    chunk_size: 4096  # bytes
+    buffer_size: 16384
+  
+  # Rate limiting
+  rate_limit:
+    requests_per_minute: 60
+    max_text_length: 500
+
+# -----------------------------------------------------------------------------
+# Hardware Settings (RTX 4080)
+# -----------------------------------------------------------------------------
+hardware:
+  gpu_id: 0
+  cuda_visible_devices: "0"
+  num_workers: 4
+  pin_memory: true
+  
+  # Memory optimization
+  memory:
+    max_memory_mb: 14000  # Leave headroom for system
+    empty_cache_steps: 100
