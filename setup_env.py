@@ -160,20 +160,89 @@ except: pass
     subprocess.run(f'{python} -c "{check_whisper}"', shell=True)
 
 
+def install_ffmpeg_windows():
+    """Install ffmpeg on Windows."""
+    # Try winget first (Windows 10/11)
+    print("[INFO] Attempting to install ffmpeg with winget...")
+    result = subprocess.run("winget install Gyan.FFmpeg --accept-package-agreements --accept-source-agreements", 
+                          shell=True, capture_output=True, text=True)
+    if result.returncode == 0:
+        print("[OK] ffmpeg installed via winget")
+        print("[INFO] You may need to restart your terminal for ffmpeg to be available")
+        return True
+    
+    # Try chocolatey
+    print("[INFO] winget failed, trying chocolatey...")
+    result = subprocess.run("choco install ffmpeg -y", shell=True, capture_output=True, text=True)
+    if result.returncode == 0:
+        print("[OK] ffmpeg installed via chocolatey")
+        return True
+    
+    # Manual download as fallback
+    print("[INFO] Downloading ffmpeg manually...")
+    try:
+        import urllib.request
+        import zipfile
+        
+        ffmpeg_url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip"
+        ffmpeg_zip = Path("ffmpeg.zip")
+        ffmpeg_dir = Path("ffmpeg")
+        
+        print(f"  Downloading from {ffmpeg_url}...")
+        urllib.request.urlretrieve(ffmpeg_url, ffmpeg_zip)
+        
+        print("  Extracting...")
+        with zipfile.ZipFile(ffmpeg_zip, 'r') as zip_ref:
+            zip_ref.extractall(ffmpeg_dir)
+        
+        # Find the bin folder
+        for item in ffmpeg_dir.rglob("ffmpeg.exe"):
+            bin_path = item.parent
+            print(f"[OK] ffmpeg extracted to: {bin_path.absolute()}")
+            print(f"[INFO] Add this to your PATH: {bin_path.absolute()}")
+            
+            # Try to add to PATH for current session
+            os.environ["PATH"] = str(bin_path.absolute()) + os.pathsep + os.environ["PATH"]
+            break
+        
+        # Cleanup zip
+        ffmpeg_zip.unlink()
+        return True
+        
+    except Exception as e:
+        print(f"[ERROR] Manual download failed: {e}")
+        return False
+
+
 def check_ffmpeg():
-    """Check if ffmpeg is installed."""
+    """Check if ffmpeg is installed, install if missing."""
     result = subprocess.run("ffmpeg -version", shell=True, capture_output=True)
     if result.returncode != 0:
         print("\n[WARN] ffmpeg not found!")
+        
         if platform.system() == "Windows":
-            print("  Install with: choco install ffmpeg")
-            print("  Or download from: https://ffmpeg.org/download.html")
+            if not install_ffmpeg_windows():
+                print("[ERROR] Could not install ffmpeg automatically")
+                print("  Please install manually from: https://ffmpeg.org/download.html")
+                return False
         elif platform.system() == "Darwin":
-            print("  Install with: brew install ffmpeg")
+            print("[INFO] Installing ffmpeg with Homebrew...")
+            if not run_command("brew install ffmpeg"):
+                print("[ERROR] Failed to install ffmpeg")
+                print("  Please install manually: brew install ffmpeg")
+                return False
+            print("[OK] ffmpeg installed")
         else:
-            print("  Install with: sudo apt install ffmpeg")
+            print("[INFO] Installing ffmpeg with apt...")
+            if not run_command("sudo apt update && sudo apt install -y ffmpeg"):
+                print("[ERROR] Failed to install ffmpeg")
+                print("  Please install manually: sudo apt install ffmpeg")
+                return False
+            print("[OK] ffmpeg installed")
     else:
         print("[OK] ffmpeg is installed")
+    
+    return True
 
 
 def main():

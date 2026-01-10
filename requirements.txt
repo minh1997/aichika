@@ -15,7 +15,7 @@ torch>=2.1.0
 torchaudio>=2.1.0
 
 # Audio Processing
-yt-dlp>=2024.1.0
+yt-dlp>=2025.12.8
 pydub>=0.25.1
 librosa>=0.10.1
 soundfile>=0.12.1
